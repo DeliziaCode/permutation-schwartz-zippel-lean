@@ -1,0 +1,113 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+# formalization.yaml v0.4.
+version: "v0.4"
+
+project:
+  name: "Schwartz–Zippel bound on permutation matrices over every field"
+  description: >-
+    Lean 4 formalization of the lower bound (n-d)! on the number of permutation matrices
+    at which a polynomial of total degree at most d in the n×n matrix entries, over any
+    field, is non-zero when it is non-zero at some permutation matrix, together with the
+    sharpness of the bound (a monomial of degree d attaining it). Equivalently, the
+    evaluation code of such polynomials on the n! permutation matrices has minimum
+    distance exactly (n-d)! over every field. The proof is characteristic-free: signed
+    sums over Young subgroups and a colouring lemma for digraphs of bounded out-degree.
+  authors:
+    - "Timothy Werby"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Timothy Werby"
+
+classification:
+  arxiv: ["math.CO", "math.RT"]
+  msc2020: ["05E16", "05E10", "94B65"]
+
+sources:
+  - title: "Low-degree polynomials on permutation matrices over every field: a Schwartz–Zippel bound and its equality cases"
+    authors:
+      - "Timothy Werby"
+    id: "hexagon:2612.01574"
+    type: "Hexagon note"
+    relationship: formalizes
+    note: >-
+      Formalizes Theorem A(a) of the note for the space V_d(F) of polynomial functions
+      (the first sentence of its abstract), together with the sharpness statement (the
+      monomial x_00 x_11 ... x_{d-1,d-1}, the indicator of a d-coset, has exactly (n-d)! non-zeros); the proof follows the
+      note's Sections 2 and 3 (Young checks, Lemma on dichromatic number, induction on n).
+    license: "unknown"
+    author_endorsement: participated
+  - title: "Liebler, Zimmermann: Combinatorics and representations of finite groups, Theorem 4.6 (1995)"
+    type: "article"
+    relationship: background
+    note: >-
+      The bound is a case of their Theorem 4.6; the note gives a proof that does not use
+      their Lemma 4.5. This formalization follows the note's proof, not theirs.
+    license: "unknown"
+    author_endorsement: not-contacted
+
+related_formalizations: []
+
+status:
+  scope: >-
+    Formalized: for every field F, n, d with d ≤ n and every polynomial g in
+    F[x_{ij} : i, j in Fin n] of total degree at most d that is non-zero at some
+    permutation matrix, g is non-zero at at least (n-d)! permutation matrices
+    (PermSZ.perm_schwartz_zippel), and the bound is attained (PermSZ.perm_schwartz_zippel_sharp).
+    Not formalized: the larger space W_d(F) as a stated result (it is used internally),
+    Theorem A(b) as a stated result (its relative form is the step exists_row inside the proof), the equality characterization (Theorem B, which needs the directed Brooks
+    theorem), the Young-coset generalization (Theorem C), the orbit corollary, and the
+    comparison with Liebler–Zimmermann.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: agent
+      models: ["Claude Sonnet 5.5"]
+      framework: "Claude Code"
+      tool_setup: "Lean 4.36.0 with Mathlib v4.36.0; the agent wrote the Lean files and compiled them with lake, from the author's note"
+      cost:
+        wall_time: "a few hours of agent time"
+        spend_usd: "subscription-based"
+        hardware: "local machine"
+      prompting_notes: "n/a"
+  spend_usd: "subscription-based"
+  notes: >-
+    The informal proof is from the author's note (itself produced with AI assistance, as
+    disclosed in that note). The Lean statement and proof were written by an AI agent
+    from the note; the author has not yet audited the Lean code line by line.
+
+fidelity:
+  divergences: >-
+    The statement quantifies over MvPolynomial (Fin n × Fin n) F and permutations of
+    Fin n; the note uses F[x_ij] and S_n (same objects). The note states the bound for
+    0 ≤ d ≤ n; the Lean statement keeps the hypothesis d ≤ n (unused in the proof, as the
+    natural-number subtraction makes the bound trivial otherwise).
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "none"
+  notes: >-
+    The Challenge statement was compared by hand against the note's statement by the
+    formalizing agent. No independent human or agent review of the Lean statement yet.
+
+alignment:
+  namespace: "PermSZ"
+  statements:
+    - source: "Theorem A(a) (polynomial form) and Corollary (code of minimum distance (n-d)!)"
+      lean: "PermSZ.perm_schwartz_zippel"
+      module: "Challenge"
+      status: proved
+      note: >-
+        Lower bound, over every field. The Lean statement counts permutations σ of Fin n at which
+        the polynomial, evaluated at the matrix X_σ (entry 1 at (i, σ i), 0 elsewhere), is non-zero.
+    - source: "Theorem A(a), last sentence, and Corollary (minimum distance exactly (n-d)!)"
+      lean: "PermSZ.perm_schwartz_zippel_sharp"
+      module: "Challenge"
+      status: proved
+      note: >-
+        The monomial x_{00} x_{11} ... x_{d-1,d-1} has degree at most d and exactly (n-d)! non-zeros.
+
+acknowledgements: "Lean 4, Mathlib, and the Palomar template."
